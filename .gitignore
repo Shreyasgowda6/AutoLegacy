@@ -30,6 +30,8 @@ chroma_db/
 backend/data/knowledge.json
 backend/data/embeddings.json
 backend/data/feedback.json
+backend/data/query_history.jsonl
+backend/evaluation/results/
 backend/.models/
 backend/uploads/
 backend/recordings/
@@ -40,3 +42,5 @@ backend/recordings/
 .DS_Store
 Thumbs.db
 *.log
+backend/data/knowledge_base.local.json
+backend/data/F150_Vehicle_Repair_Samples.txt

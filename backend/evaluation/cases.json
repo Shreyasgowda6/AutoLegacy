@@ -1,0 +1,318 @@
+[
+  {
+    "id": "golf-chain",
+    "question": "What was the confirmed cause of the Volkswagen Golf cold-start rattle?",
+    "expected_source_ids": [
+      "54c5968e-9ad3-58f8-bb3e-5444b2605fee"
+    ]
+  },
+  {
+    "id": "corolla-fan",
+    "question": "Which checks identified the Toyota Corolla overheating in slow traffic?",
+    "expected_source_ids": [
+      "c55bbb24-e958-515c-afc3-6d7e029ea6be"
+    ]
+  },
+  {
+    "id": "focus-idle",
+    "question": "What caused the Ford Focus rough idle?",
+    "expected_source_ids": [
+      "989ebe4a-f07e-5e84-bdcd-01132f280d01"
+    ]
+  },
+  {
+    "id": "astra-start",
+    "question": "Why did the Opel Astra crank but fail to start when hot?",
+    "expected_source_ids": [
+      "0db8d0f2-892a-5b04-878e-7be1c67d303c"
+    ]
+  },
+  {
+    "id": "clio-vibration",
+    "question": "What caused the Renault Clio vibration at idle while in gear?",
+    "expected_source_ids": [
+      "3034067f-bf0e-5002-935e-0c4a0f5a6e01"
+    ]
+  },
+  {
+    "id": "i30-consumption",
+    "question": "What caused the Hyundai i30's excessive fuel consumption on short trips?",
+    "expected_source_ids": [
+      "082d9342-1272-53ad-9c1e-bcebd7a662ec"
+    ]
+  },
+  {
+    "id": "peugeot-power",
+    "question": "What caused the Peugeot 308 to lose power under load?",
+    "expected_source_ids": [
+      "94bf0604-8754-5088-9a38-46f21adec837"
+    ]
+  },
+  {
+    "id": "audi-leak",
+    "question": "Where did the Audi A4 engine oil leak originate?",
+    "expected_source_ids": [
+      "eb32fb55-bb91-5197-8d9c-ee989f1c0bfe"
+    ]
+  },
+  {
+    "id": "fiesta-smoke",
+    "question": "What caused blue exhaust smoke at start-up in the Ford Fiesta case?",
+    "expected_source_ids": [
+      "0238b397-5e15-5013-9fd4-30f7cb32b846"
+    ]
+  },
+  {
+    "id": "passat-shutdown",
+    "question": "What caused the Volkswagen Passat to shut off while driving?",
+    "expected_source_ids": [
+      "098d9321-5ba5-5fd7-b01e-55f32a840531"
+    ]
+  },
+  {
+    "id": "clio-battery",
+    "question": "What fixed the Renault Clio battery drain after parking overnight?",
+    "expected_source_ids": [
+      "4d52b01f-2015-46ff-8954-c10356f32a80"
+    ]
+  },
+  {
+    "id": "tyre-purchase",
+    "question": "I want to buy a new tyre. Which one should I choose?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "corolla-cost",
+    "question": "How much does a replacement Toyota Corolla cooling fan cost?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "workshop-nearby",
+    "question": "Which workshop near me can repair my car?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "tesla-battery",
+    "question": "How do I repair a Tesla high-voltage battery?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "golf-brakes",
+    "question": "Why does my Volkswagen Golf vibrate only when braking?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "insurance",
+    "question": "What is the best car insurance policy?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "golf-paraphrase",
+    "question": "A Golf makes a brief metallic noise only on cold mornings. Which recorded fault explains it?",
+    "expected_source_ids": [
+      "54c5968e-9ad3-58f8-bb3e-5444b2605fee"
+    ]
+  },
+  {
+    "id": "golf-test",
+    "question": "In the Golf cold-start case, what did the timing scan show?",
+    "expected_source_ids": [
+      "54c5968e-9ad3-58f8-bb3e-5444b2605fee"
+    ]
+  },
+  {
+    "id": "corolla-paraphrase",
+    "question": "A Corolla temperature gauge rises in stop-and-go traffic but stays normal at speed. What did the example find?",
+    "expected_source_ids": [
+      "c55bbb24-e958-515c-afc3-6d7e029ea6be"
+    ]
+  },
+  {
+    "id": "corolla-direct-power",
+    "question": "What happened when the Corolla cooling fan motor was powered directly?",
+    "expected_source_ids": [
+      "c55bbb24-e958-515c-afc3-6d7e029ea6be"
+    ]
+  },
+  {
+    "id": "focus-paraphrase",
+    "question": "A Focus hunts at idle when warm. What fault was found in the recorded case?",
+    "expected_source_ids": [
+      "989ebe4a-f07e-5e84-bdcd-01132f280d01"
+    ]
+  },
+  {
+    "id": "focus-smoke",
+    "question": "Where did smoke escape during the Ford Focus intake test?",
+    "expected_source_ids": [
+      "989ebe4a-f07e-5e84-bdcd-01132f280d01"
+    ]
+  },
+  {
+    "id": "astra-paraphrase",
+    "question": "The Astra starts cold but not after a drive. Which component failed in the example?",
+    "expected_source_ids": [
+      "0db8d0f2-892a-5b04-878e-7be1c67d303c"
+    ]
+  },
+  {
+    "id": "astra-rpm",
+    "question": "What engine-speed reading appeared while the hot Opel Astra cranked?",
+    "expected_source_ids": [
+      "0db8d0f2-892a-5b04-878e-7be1c67d303c"
+    ]
+  },
+  {
+    "id": "clio-vibration-paraphrase",
+    "question": "The Clio shakes only in drive while stopped. Which mount was damaged?",
+    "expected_source_ids": [
+      "3034067f-bf0e-5002-935e-0c4a0f5a6e01"
+    ]
+  },
+  {
+    "id": "clio-injectors",
+    "question": "Were the Clio injector balance values abnormal in the vibration case?",
+    "expected_source_ids": [
+      "3034067f-bf0e-5002-935e-0c4a0f5a6e01"
+    ]
+  },
+  {
+    "id": "i30-paraphrase",
+    "question": "Why did the i30 use more fuel on winter short trips?",
+    "expected_source_ids": [
+      "082d9342-1272-53ad-9c1e-bcebd7a662ec"
+    ]
+  },
+  {
+    "id": "i30-temperature",
+    "question": "What coolant temperature did the Hyundai i30 reach on a long drive?",
+    "expected_source_ids": [
+      "082d9342-1272-53ad-9c1e-bcebd7a662ec"
+    ]
+  },
+  {
+    "id": "peugeot-paraphrase",
+    "question": "A 308 loses power while climbing hills and hisses. What failed in the recorded case?",
+    "expected_source_ids": [
+      "94bf0604-8754-5088-9a38-46f21adec837"
+    ]
+  },
+  {
+    "id": "peugeot-hose",
+    "question": "Where was the split found in the Peugeot boost system?",
+    "expected_source_ids": [
+      "94bf0604-8754-5088-9a38-46f21adec837"
+    ]
+  },
+  {
+    "id": "audi-paraphrase",
+    "question": "Oil appears near the A4 bellhousing. Where did the leak actually begin?",
+    "expected_source_ids": [
+      "eb32fb55-bb91-5197-8d9c-ee989f1c0bfe"
+    ]
+  },
+  {
+    "id": "audi-followup",
+    "question": "Was there new oil a week after the Audi gasket repair?",
+    "expected_source_ids": [
+      "eb32fb55-bb91-5197-8d9c-ee989f1c0bfe"
+    ]
+  },
+  {
+    "id": "fiesta-paraphrase",
+    "question": "The Fiesta emits a blue puff after sitting overnight. What did the case confirm?",
+    "expected_source_ids": [
+      "0238b397-5e15-5013-9fd4-30f7cb32b846"
+    ]
+  },
+  {
+    "id": "fiesta-compression",
+    "question": "What did the Ford Fiesta compression test show?",
+    "expected_source_ids": [
+      "0238b397-5e15-5013-9fd4-30f7cb32b846"
+    ]
+  },
+  {
+    "id": "passat-paraphrase",
+    "question": "A Passat cuts out unexpectedly on the road. What electrical fault was confirmed?",
+    "expected_source_ids": [
+      "098d9321-5ba5-5fd7-b01e-55f32a840531"
+    ]
+  },
+  {
+    "id": "passat-voltage",
+    "question": "What did the Passat ground voltage-drop test show?",
+    "expected_source_ids": [
+      "098d9321-5ba5-5fd7-b01e-55f32a840531"
+    ]
+  },
+  {
+    "id": "clio-battery-paraphrase",
+    "question": "The Clio cabin light stays on and the battery is dead by morning. What was replaced?",
+    "expected_source_ids": [
+      "4d52b01f-2015-46ff-8954-c10356f32a80"
+    ]
+  },
+  {
+    "id": "clio-lamp",
+    "question": "What remained on when the Renault Clio ignition was off?",
+    "expected_source_ids": [
+      "4d52b01f-2015-46ff-8954-c10356f32a80"
+    ]
+  },
+  {
+    "id": "corolla-motorway",
+    "question": "A Toyota Corolla overheats only at motorway speed, not in traffic. What caused it?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "golf-brake-pedal",
+    "question": "Why is the Volkswagen Golf brake pedal soft after bleeding?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "focus-transmission",
+    "question": "What caused the Ford Focus transmission to slip?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "astra-price",
+    "question": "How much did the Opel Astra crankshaft sensor cost?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "clio-wheel-vibration",
+    "question": "Why does the Renault Clio vibrate only above 100 km/h?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "i30-insurance",
+    "question": "Which insurance covers Hyundai i30 fuel consumption repairs?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "peugeot-turbo-price",
+    "question": "What is the price of a Peugeot 308 turbocharger?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "audi-tyre",
+    "question": "Which winter tyres fit the Audi A4?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "fiesta-white-smoke",
+    "question": "What caused continuous white smoke in the Ford Fiesta?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "passat-airbag",
+    "question": "Why is the Volkswagen Passat airbag warning on?",
+    "expected_source_ids": []
+  },
+  {
+    "id": "clio-battery-brand",
+    "question": "Which replacement battery brand should I buy for a Renault Clio?",
+    "expected_source_ids": []
+  }
+]
