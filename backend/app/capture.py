@@ -3,11 +3,14 @@ from functools import cached_property
 from pathlib import Path
 from threading import Lock
 from uuid import uuid4
+import base64
+import binascii
 import tempfile
+import logging
 
 from fastapi import HTTPException
 
-from app.schemas import Expert, Knowledge
+from app.schemas import Expert, Knowledge, GapRecord, GapMessage
 from app.storage import read_json, write_json
 from app.rag import topic_terms
 
@@ -18,6 +21,29 @@ class Capture:
 
     def experts(self):
         return [Expert.model_validate(row) for row in read_json(self.engine.settings.experts_path)]
+
+    def create_expert(self, request):
+        photo = request.photo
+        if photo:
+            try:
+                header, encoded = photo.split(',', 1)
+                if header not in {'data:image/jpeg;base64', 'data:image/png;base64', 'data:image/webp;base64'}:
+                    raise ValueError('Unsupported image type')
+                if len(encoded) > 700_000:
+                    raise ValueError('Image too large')
+                image = base64.b64decode(encoded, validate=True)
+                valid = (header == 'data:image/jpeg;base64' and image.startswith(b'\xff\xd8\xff')) or (header == 'data:image/png;base64' and image.startswith(b'\x89PNG\r\n\x1a\n')) or (header == 'data:image/webp;base64' and image.startswith(b'RIFF') and image[8:12] == b'WEBP')
+                if not valid or len(image) > 512_000:
+                    raise ValueError('Invalid or oversized image')
+            except (ValueError, binascii.Error):
+                raise HTTPException(422, 'Use a JPEG, PNG, or WebP photo under 500 KB')
+        expert = Expert(id=str(uuid4()), name=request.name.strip(), specialty=request.specialty.strip(),
+                        experience_years=request.experience_years, bio=request.bio.strip(), synthetic=False, photo=photo)
+        with self.engine.lock:
+            records = read_json(self.engine.settings.experts_path)
+            records.append(expert.model_dump())
+            write_json(self.engine.settings.experts_path, records)
+        return expert
 
     def expert(self, expert_id):
         for expert in self.experts():
@@ -47,7 +73,8 @@ class Capture:
             raise HTTPException(422, 'Describe an automotive problem and what the expert observed before extracting knowledge.')
         return Knowledge(id=str(uuid4()), expert_id=expert.id, expert_name=expert.name,
                          experience_years=expert.experience_years, original_transcript=request.transcript,
-                         domain='Automotive', category=expert.specialty, **extracted.model_dump())
+                         domain='Automotive', category=expert.specialty, review_status='draft',
+                         **extracted.model_dump())
 
     def save(self, request):
         expert = self.expert(request.expert_id)
@@ -55,20 +82,81 @@ class Capture:
             raise HTTPException(422, 'A meaningful automotive problem is required')
         record = Knowledge(id=str(uuid4()), expert_id=expert.id, expert_name=expert.name,
                            experience_years=expert.experience_years, original_transcript=request.transcript,
-                           domain='Automotive', category=expert.specialty, **request.knowledge.model_dump())
+                           domain='Automotive', category=expert.specialty, review_status='pending',
+                           **request.knowledge.model_dump())
         with self.engine.lock:
-            records = self.engine.records()
+            records = self.engine.records(include_pending=True)
             records.append(record)
             write_json(self.engine.settings.knowledge_path, [r.model_dump() for r in records])
         return record
 
+    def pending(self):
+        return [record for record in self.engine.records(include_pending=True) if record.review_status == 'pending']
+
+    def review(self, record_id, request):
+        with self.engine.lock:
+            records = self.engine.records(include_pending=True)
+            for index, record in enumerate(records):
+                if record.id == record_id:
+                    if record.review_status != 'pending':
+                        raise HTTPException(409, 'Only pending knowledge can be reviewed')
+                    updated = record.model_copy(update={
+                        'review_status': request.decision,
+                        'reviewed_by': request.reviewer,
+                        'reviewed_at': datetime.now(timezone.utc).isoformat(),
+                    })
+                    records[index] = updated
+                    write_json(self.engine.settings.knowledge_path, [r.model_dump() for r in records])
+                    return updated
+        raise HTTPException(404, 'Knowledge record not found')
+
     def feedback(self, request):
-        receipt = {'id': str(uuid4()), **request.model_dump(), 'created_at': datetime.now(timezone.utc).isoformat()}
+        receipt = GapRecord(id=str(uuid4()), **request.model_dump(), created_at=datetime.now(timezone.utc).isoformat())
         with self.engine.lock:
             records = read_json(self.engine.settings.feedback_path)
-            records.append(receipt)
+            records.append(receipt.model_dump())
             write_json(self.engine.settings.feedback_path, records)
-        return {'id': receipt['id'], 'status': 'saved'}
+        return {'id': receipt.id, 'status': 'saved'}
+
+    def gaps(self):
+        return [GapRecord.model_validate(row) for row in read_json(self.engine.settings.feedback_path)]
+
+    def gap_action(self, gap_id, request):
+        with self.engine.lock:
+            records = self.gaps()
+            for index, record in enumerate(records):
+                if record.id != gap_id:
+                    continue
+                if record.status == 'resolved':
+                    raise HTTPException(409, 'Resolved gaps cannot be changed')
+                now = datetime.now(timezone.utc).isoformat()
+                if request.action == 'ask_clarification':
+                    if record.status not in {'open', 'awaiting_review'} or not request.text.strip():
+                        raise HTTPException(422, 'An open gap and a clarification question are required')
+                    record.messages.append(GapMessage(role='expert', text=request.text.strip(), created_at=now))
+                    record.status = 'awaiting_clarification'
+                elif request.action == 'reply':
+                    if record.status != 'awaiting_clarification' or not request.text.strip():
+                        raise HTTPException(422, 'A reply to a pending clarification question is required')
+                    record.messages.append(GapMessage(role='reporter', text=request.text.strip(), created_at=now))
+                    record.status = 'open'
+                elif request.action == 'add_expert_note':
+                    if record.status != 'open' or not request.text.strip():
+                        raise HTTPException(422, 'An open gap and an expert note are required')
+                    record.messages.append(GapMessage(role='expert', text=request.text.strip(), created_at=now))
+                    record.status = 'awaiting_review'
+                else:
+                    if record.status not in {'open', 'awaiting_review'} or not request.linked_knowledge_id:
+                        raise HTTPException(422, 'Link approved knowledge before resolving the gap')
+                    approved = {item.id for item in self.engine.records()}
+                    if request.linked_knowledge_id not in approved:
+                        raise HTTPException(422, 'Linked knowledge must exist and be approved')
+                    record.linked_knowledge_id = request.linked_knowledge_id
+                    record.status = 'resolved'
+                records[index] = record
+                write_json(self.engine.settings.feedback_path, [item.model_dump() for item in records])
+                return record
+        raise HTTPException(404, 'Gap report not found')
 
 
 class Transcriber:
@@ -114,6 +202,9 @@ class Transcriber:
                     except HTTPException:
                         raise
                     except Exception as exc:
+                        if isinstance(exc, TypeError) and 'metadata_errors' in str(exc):
+                            raise HTTPException(503, 'Audio decoder version is incompatible. From backend/, run: python -m pip install -r requirements.txt, then restart the app.') from exc
+                        logging.getLogger(__name__).exception('Audio decoding or transcription failed')
                         raise HTTPException(422, 'Could not decode or transcribe the audio. Try a clearer recording or enter text.') from exc
                 if not text:
                     raise HTTPException(422, 'No speech detected. Try a clearer recording or enter text.')

@@ -35,7 +35,7 @@ export function FeedbackModal({ kind, question, close }: { kind: 'gap' | 'expert
       }
     }}>
       <button className="close" disabled={saving} onClick={close} aria-label="Close">×</button>
-      {sent ? <div className="success"><span>✓</span><h2 id="feedback-title">Thanks for helping keep AutoLegacy current.</h2><p>Your feedback has been saved for review.</p><button className="primary" onClick={close}>Done</button></div> : <>
+      {sent ? <div className="success"><span>✓</span><h2 id="feedback-title">Thanks for helping keep AutoLegacy current.</h2><p>Your report is open. Visit Knowledge Gaps to see any expert question and add clarification.</p><button className="primary" onClick={() => { close(); window.location.hash = '#gaps'; }}>View report</button><button className="secondary" onClick={close}>Done</button></div> : <>
         <p className="eyebrow">{kind === 'gap' ? 'Help improve this answer' : 'Expert update request'}</p>
         <h2 id="feedback-title">{kind === 'gap' ? 'What knowledge is missing?' : 'What should the expert review?'}</h2>
         <p className="modal-intro">Your feedback helps keep automotive knowledge useful and up to date.</p>

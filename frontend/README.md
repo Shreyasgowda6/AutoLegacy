@@ -1,14 +1,20 @@
 # AutoLegacy frontend
 
-Imported from [Shreyasgowda6/AutoLegacy, frontend branch](https://github.com/Shreyasgowda6/AutoLegacy/tree/frontend), source commit `e5e3de2`. The original Garage Handbook layout, logo, initial sample answer, related documents, helpfulness buttons and feedback form design are retained. Search, feedback and expert interview capture are connected to the local backend. The expert directory and interview page extend the same visual style; there is no mode toggle or separate knowledge-source sidebar.
+Imported from [Shreyasgowda6/AutoLegacy, frontend branch](https://github.com/Shreyasgowda6/AutoLegacy/tree/frontend), source commit `e5e3de2`. The Garage Handbook layout and logo are retained. Search, gap reports, expert interview capture, and the local review queue are connected to the backend. Search results show cited records rather than placeholder documents.
 
 The original Garage Handbook style and related documents remain. The expert section now lists ten synthetic profiles and each can be selected for an interview. Feedback reports are saved through the backend; a no-information answer automatically opens the gap report. The sticky header and Explore navigation let you return to the page top.
 
 ## Expert Interview
 
-Choose Expert Interview in the header or Interview this expert in the directory. Select an expert, paste text or record/upload audio, extract the structured knowledge, review/edit it, and choose Add to knowledge base. The next search includes the new JSON record automatically.
+Choose Expert Interview in the header or Interview this expert in the directory. Select an expert, paste text or record/upload audio, extract structured knowledge, edit it, and choose Submit for review. The local review queue shows the complete fields and original transcript. Approve a pending record before search includes it. The reviewer name is an audit label, not authentication.
 
-Recording requires browser microphone permission. Install the updated backend requirements before using local audio transcription; the first use downloads a small Whisper model. Text capture does not need Whisper. Audio is temporarily processed on the backend and then deleted.
+## Knowledge Gaps
+
+The search page can ask one targeted clarification when a personal question lacks the vehicle or a retrieved case has incomplete evidence. The reply is sent with the original question; an unsupported follow-up ends with the normal knowledge-gap option. Interview extraction also lists missing vehicle, test, cause, or repair details and lets the interviewer add a real expert reply to the transcript before extracting again.
+
+The Knowledge Gaps page lists feedback reports. An expert can ask for clarification, the reporter can reply, and the expert can add a note. To resolve a report, search for an approved knowledge record and link it. If no record matches, the Other path opens interview capture; the new record must be reviewed before it can be linked. The picker searches across vehicles and problems rather than listing every record. This local demo has no accounts or notifications, so the reporter must return to the page to see a question.
+
+Recording requires browser and macOS microphone permission. If an embedded preview cannot request the microphone, open `http://127.0.0.1:5173/#interview` in Chrome or Safari. The UI now shows a permission-waiting state and specific denial/device errors. Install the updated backend requirements and restart the backend before using local transcription; the first use downloads a small Whisper model. Text capture does not need Whisper. Audio is temporarily processed on the backend and then deleted. See [AUDIO_PIPELINE.md](../AUDIO_PIPELINE.md) for the full flow.
 
 ## Run locally
 
